@@ -4,3 +4,6 @@
 xcuserdata/
 DerivedData/
 *.xcuserstate
+
+# Local tooling used to render the README GIFs (not part of the package)
+Scripts/render_readme_gif.swift
