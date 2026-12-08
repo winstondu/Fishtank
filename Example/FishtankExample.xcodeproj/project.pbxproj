@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0109CEF32715B85C6E4FBF6F /* FishtankWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 88D257CD8CE1CC2F4D9913B0 /* FishtankWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2A8942A31E7FE1CB8F2E3760 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 184361A1DE89FCE6CCC3C9A3 /* SwiftUI.framework */; };
+		2CDFF440F41AB6ED64CBFBF0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E322F9305F684603D2F3ABCD /* Assets.xcassets */; };
 		5FD840567862414DDF20EF0D /* Fishtank in Frameworks */ = {isa = PBXBuildFile; productRef = 6AB2F1E463C53DC8791D6B4D /* Fishtank */; };
 		6E7CB9DA66B041C8CCF10CD6 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A87C94C127A1F8333C7A83B8 /* WidgetKit.framework */; };
 		84A35CA1720E33747ED6550F /* TimerMask-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5FA1E938F2C56DFDA8A1EC38 /* TimerMask-Regular.ttf */; };
@@ -50,6 +51,7 @@
 		A2283EB5104B007311D5B782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A87C94C127A1F8333C7A83B8 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		C0DDD4E0118E95B85B46DE6E /* FishtankWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FishtankWidget.swift; sourceTree = "<group>"; };
+		E322F9305F684603D2F3ABCD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		EF9ADA9CC76D3B5AA23A661D /* FishtankExample.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FishtankExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -134,6 +136,7 @@
 		B4EAE1E786E0950D90C33E0A /* FishtankExample */ = {
 			isa = PBXGroup;
 			children = (
+				E322F9305F684603D2F3ABCD /* Assets.xcassets */,
 				226ADA6FDA7F512387F313AD /* FishtankExampleApp.swift */,
 				719544C289EA3DA86CA2FCA2 /* Info.plist */,
 			);
@@ -148,6 +151,7 @@
 			buildConfigurationList = 32559041CAF7D2FB4D63BF07 /* Build configuration list for PBXNativeTarget "FishtankExample" */;
 			buildPhases = (
 				3731CC499AB9C052DBD2ABBC /* Sources */,
+				DEB63B28B3BFBE603177F2B9 /* Resources */,
 				9AFF2278E1516302CB5E8971 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -225,6 +229,14 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		DEB63B28B3BFBE603177F2B9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2CDFF440F41AB6ED64CBFBF0 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EDAC6776796D0EC17FE8DB4A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
