@@ -46,11 +46,11 @@
 		5FA1E938F2C56DFDA8A1EC38 /* TimerMask-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TimerMask-Regular.ttf"; sourceTree = "<group>"; };
 		719544C289EA3DA86CA2FCA2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		817A5225D50923DAD4C0E747 /* Fishtank */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Fishtank; path = ..; sourceTree = SOURCE_ROOT; };
-		88D257CD8CE1CC2F4D9913B0 /* FishtankWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FishtankWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		88D257CD8CE1CC2F4D9913B0 /* FishtankWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = FishtankWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2283EB5104B007311D5B782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A87C94C127A1F8333C7A83B8 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		C0DDD4E0118E95B85B46DE6E /* FishtankWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FishtankWidget.swift; sourceTree = "<group>"; };
-		EF9ADA9CC76D3B5AA23A661D /* FishtankExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FishtankExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EF9ADA9CC76D3B5AA23A661D /* FishtankExample.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FishtankExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -192,9 +192,11 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					2A58BE722CA615E01E98B8F9 = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					ACEC7649E47FC15332AD5F4A = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -326,7 +328,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = 6KR5UHZLG2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FishtankExample/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -344,7 +345,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = 6KR5UHZLG2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FishtankExample/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -428,7 +428,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				DEVELOPMENT_TEAM = 6KR5UHZLG2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FishtankWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -446,7 +445,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				DEVELOPMENT_TEAM = 6KR5UHZLG2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FishtankWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
