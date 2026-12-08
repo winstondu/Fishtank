@@ -24,7 +24,7 @@ final class TimerMaskTests: XCTestCase {
         if let url = candidates.first(where: { FileManager.default.fileExists(atPath: $0.path) }) {
             return url
         }
-        throw XCTSkip("Could not locate \(relative)")
+        throw CocoaError(.fileNoSuchFile, userInfo: [NSFilePathErrorKey: relative])
     }
 
     private func glyphInfo(in font: CTFont, character: Character) -> (advance: CGFloat, bounds: CGRect, hasPath: Bool) {

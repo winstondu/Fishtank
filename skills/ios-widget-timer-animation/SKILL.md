@@ -31,7 +31,7 @@ Reference technique: [Naoya Maeda â€” Techniques for Displaying Loop Animations 
 
 ### 1. Add the dependency
 
-**SwiftPM / Xcode:** add `https://github.com/winstondu/Fishtank` and link the `Fishtank` product to the widget extension target. Add `Fonts/TimerMask-Regular.ttf` to the widget target's *Copy Bundle Resources*.
+**SwiftPM / Xcode:** add `https://github.com/winstondu/Fishtank` and link the `Fishtank` product to the widget extension target. Copy `Fonts/TimerMask-Regular.ttf` from the repo into your project and add it to the widget target's *Copy Bundle Resources* (SwiftPM resources land in a sub-bundle, not the `.appex` root).
 
 **Bazel (bzlmod):**
 ```python
@@ -89,6 +89,6 @@ See `Example/FishtankWidget/FishtankWidget.swift` for the complete fish: left â†
 
 ## Verification Checklist
 
-1. Font tests: `swift test` or `bazel test //:FishtankTests`.
+1. Font tests: `swift test` or `bazel test //:FishtankTests` in a Fishtank checkout; `bazel test @fishtank//:FishtankTests` from a repo that depends on it.
 2. The built `.appex` contains `TimerMask-Regular.ttf` at its root and lists it under `UIAppFonts`.
 3. **Check on a physical iPhone.** Simulator SpringBoard may not tick `Text(.timer)` on the Home Screen (seen on the iOS 27 simulator), so a simulator can show a frozen frame even when the code is correct.

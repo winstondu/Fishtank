@@ -59,7 +59,7 @@ ios_extension(
 
 SpringBoard draws the timer text out of process, so the font must be a real bundled font of the extension:
 
-1. Copy `Fonts/TimerMask-Regular.ttf` into the widget extension so it sits at the **root of the `.appex`**. In Xcode, add it to the widget target's *Copy Bundle Resources*. With Bazel, use `@fishtank//:FishtankFontResources` as above.
+1. Download `Fonts/TimerMask-Regular.ttf` from this repo, commit it to your own project, and add it to the widget extension so it sits at the **root of the `.appex`**. In Xcode, add it to the widget target's *Copy Bundle Resources*. With Bazel, use `@fishtank//:FishtankFontResources` as above.
 2. Register it in the extension's `Info.plist`:
 
 ```xml
