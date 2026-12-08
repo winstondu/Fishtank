@@ -15,7 +15,6 @@ Reference technique: [Naoya Maeda — Techniques for Displaying Loop Animations 
 - `Fonts/TimerMask-Regular.ttf` — 1 KB TrueType blinking mask font (PostScript name `TimerMask-Regular`)
 - `Scripts/generate_timer_mask_font.py` — zero-dependency deterministic `.ttf` generator
 - `Tests/FishtankTests/TimerMaskTests.swift` — CoreText validation of font metrics and glyph bounds
-- `BUILD.bazel` / `MODULE.bazel` — Bazel module `fishtank`: `@fishtank//:Fishtank` and `@fishtank//:FishtankFontResources`
 - `Example/` — XcodeGen project with a widget that swims one fish back and forth (`Example/FishtankWidget/FishtankWidget.swift`)
 
 ## How the Mask Works
@@ -31,24 +30,9 @@ Reference technique: [Naoya Maeda — Techniques for Displaying Loop Animations 
 
 ### 1. Add the dependency
 
-**SwiftPM / Xcode:** add `https://github.com/winstondu/Fishtank` and link the `Fishtank` product to the widget extension target. Copy `Fonts/TimerMask-Regular.ttf` from the repo into your project and add it to the widget target's *Copy Bundle Resources* (SwiftPM resources land in a sub-bundle, not the `.appex` root).
+Add the Swift package `https://github.com/winstondu/Fishtank` (`from: "0.2.0"`) and link the `Fishtank` library to the widget extension target. Fishtank is a pure SwiftPM package.
 
-**Bazel (bzlmod):**
-```python
-# MODULE.bazel
-bazel_dep(name = "fishtank", version = "0.1.0")
-git_override(
-    module_name = "fishtank",
-    remote = "https://github.com/winstondu/Fishtank.git",
-    commit = "<commit sha>",
-)
-
-# BUILD.bazel
-swift_library(name = "WidgetLibrary", deps = ["@fishtank//:Fishtank"], ...)
-ios_extension(name = "Widget", resources = ["@fishtank//:FishtankFontResources"], ...)
-```
-
-**Either way**, register the font in the widget extension's `Info.plist`:
+Copy `Fonts/TimerMask-Regular.ttf` from the repo into your project and add it to the widget target's *Copy Bundle Resources*. The package doesn't vend the font, because SwiftPM resources land in a sub-bundle instead of the `.appex` root. Then register it in the widget extension's `Info.plist`:
 ```xml
 <key>UIAppFonts</key>
 <array>
@@ -89,6 +73,6 @@ See `Example/FishtankWidget/FishtankWidget.swift` for the complete fish: left �
 
 ## Verification Checklist
 
-1. Font tests: `swift test` or `bazel test //:FishtankTests` in a Fishtank checkout; `bazel test @fishtank//:FishtankTests` from a repo that depends on it.
+1. Font tests: `swift test` in a Fishtank checkout.
 2. The built `.appex` contains `TimerMask-Regular.ttf` at its root and lists it under `UIAppFonts`.
 3. **Check on a physical iPhone.** Simulator SpringBoard may not tick `Text(.timer)` on the Home Screen (seen on the iOS 27 simulator), so a simulator can show a frozen frame even when the code is correct.

@@ -5,26 +5,17 @@ import Fishtank
 import XCTest
 
 final class TimerMaskTests: XCTestCase {
-    /// Finds `Fonts/TimerMask-Regular.ttf` from SwiftPM (`#filePath`) or Bazel runfiles.
+    /// Locates `Fonts/TimerMask-Regular.ttf` relative to this source file.
     private func fontURL() throws -> URL {
-        let relative = "Fonts/\(TimerMaskFont.fileName)"
-        var candidates: [URL] = [
-            URL(fileURLWithPath: #filePath)
-                .deletingLastPathComponent() // FishtankTests
-                .deletingLastPathComponent() // Tests
-                .deletingLastPathComponent() // package root
-                .appendingPathComponent(relative),
-            URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(relative),
-        ]
-        if let runfiles = ProcessInfo.processInfo.environment["TEST_SRCDIR"] {
-            for repo in ["_main", "fishtank+", "fishtank~"] {
-                candidates.append(URL(fileURLWithPath: runfiles).appendingPathComponent(repo).appendingPathComponent(relative))
-            }
+        let url = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent() // FishtankTests
+            .deletingLastPathComponent() // Tests
+            .deletingLastPathComponent() // package root
+            .appendingPathComponent("Fonts/\(TimerMaskFont.fileName)")
+        guard FileManager.default.fileExists(atPath: url.path) else {
+            throw CocoaError(.fileNoSuchFile, userInfo: [NSFilePathErrorKey: url.path])
         }
-        if let url = candidates.first(where: { FileManager.default.fileExists(atPath: $0.path) }) {
-            return url
-        }
-        throw CocoaError(.fileNoSuchFile, userInfo: [NSFilePathErrorKey: relative])
+        return url
     }
 
     private func glyphInfo(in font: CTFont, character: Character) -> (advance: CGFloat, bounds: CGRect, hasPath: Bool) {
