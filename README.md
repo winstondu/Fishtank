@@ -9,7 +9,7 @@
   &nbsp;
   <img src="docs/fishtank-widget-medium.gif" height="170" alt="Medium Fishtank widget: an orange fish swimming back and forth across a blue tank">
 </p>
-<p align="center"><sub>The example widget in <code>Example/</code>, small and medium sizes: 16 frames at 8 FPS, driven entirely by SpringBoard's timer.<br>The GIF is rendered from the widget's own drawing code with <code>Scripts/render_readme_gif.swift</code>.</sub></p>
+<p align="center"><sub>The example widget in <code>Example/</code>, small and medium sizes: 16 frames at 8 FPS, driven entirely by SpringBoard's timer.<br>Both GIFs are rendered from the widget's own drawing code with <code>Scripts/render_readme_gif.swift</code>.</sub></p>
 
 WidgetKit freezes `withAnimation` and `.repeatForever` on the Home Screen and rations timeline reloads. Fishtank sidesteps both. SpringBoard updates `Text(date, style: .timer)` every second itself, out of process. Fishtank renders that timer in a 1 KB font where **even digits are solid squares and odd digits are blank**. Used as a SwiftUI `.mask`, the timer becomes an on/off switch with a 2-second period that keeps running while your extension sleeps. Stack masks with staggered offsets and you get frame-by-frame animation at up to **8 FPS**.
 
