@@ -1,13 +1,19 @@
 // Renders the example widget's 16 animation frames (same drawing code as
-// Example/FishtankWidget/FishtankWidget.swift) into docs/fishtank-widget.gif.
-// Usage: swiftc -O Scripts/render_readme_gif.swift -o /tmp/render_gif && /tmp/render_gif docs/fishtank-widget.gif
+// Example/FishtankWidget/FishtankWidget.swift) into a looping 8 FPS GIF.
+// Usage:
+//   swiftc -O Scripts/render_readme_gif.swift -o /tmp/render_gif
+//   /tmp/render_gif docs/fishtank-widget-small.gif small
+//   /tmp/render_gif docs/fishtank-widget-medium.gif medium
 import AppKit
 import ImageIO
 import SwiftUI
 import UniformTypeIdentifiers
 
 let frameCount = 16
-let size = CGSize(width: 338, height: 158) // systemMedium on a 6.1" iPhone, in points
+// Widget sizes on a 6.1" iPhone, in points.
+let size: CGSize = CommandLine.arguments.count > 2 && CommandLine.arguments[2] == "small"
+    ? CGSize(width: 158, height: 158)  // systemSmall
+    : CGSize(width: 338, height: 158)  // systemMedium
 let widgetCornerRadius: CGFloat = 22
 let scale: CGFloat = 2
 
